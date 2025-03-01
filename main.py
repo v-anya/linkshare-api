@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from random import choices
 from models import OriginalUrl, ShortUrl, TextSnippet
 from services import LinkDoesNotExistError, LinkIdentifierTakenError, URLService
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI(
@@ -27,6 +28,15 @@ This is an API design that lets the users use custom shortened URLs to share lin
         {"name": "Cai", "description": "Cai Clicker's API Endpoints"},
         {"name": "Amy", "description": "Amy Admin's API Endpoints"},
     ],
+)
+
+# Add CORS middleware to allow requests from any origin
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods
+    allow_headers=["*"],  # Allows all headers
 )
 
 URLServiceDI: TypeAlias = Annotated[URLService, Depends()]
