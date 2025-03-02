@@ -154,3 +154,15 @@ def test_resource_expiration():
     output = datetime.now() + timedelta(hours=1)
 
     assert result.expires_at.replace(microsecond=0) == output.replace(microsecond=0)  # type: ignore
+
+
+def test_random_generator():
+    service = URLService()
+    first = service.create_resource(
+        ShortUrl(resource_type=TextSnippet(type="text", content="text to share wow"))
+    )
+    second = service.create_resource(
+        ShortUrl(
+            resource_type=TextSnippet(type="text", content="text to share again wow")
+        )
+    )

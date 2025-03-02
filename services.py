@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
-from random import choices
+import random
+import time
 import string
 from models import TextSnippet, OriginalUrl, ShortUrl
 
@@ -19,17 +20,14 @@ class URLService:
 
     def generate_id(self) -> str:
         """Generate a random 8-character alphanumeric string for the URL ID."""
-        return "".join(choices(string.ascii_uppercase + string.digits, k=8))
+        return "".join(random.choices(string.ascii_letters + string.digits, k=8))
 
     def create_resource(self, resource: ShortUrl):
         """Create and store a short URL or text snippet."""
         if resource.vanity == "":
             resource.vanity = self.generate_id()
-            resource_id = resource.vanity
-        else:
-            resource_id = resource.vanity
 
-        if resource_id in urls_db:
+        if resource.vanity in urls_db:
             raise LinkIdentifierTakenError("The link identifier is already in use")
 
         # output.replace(microsecond=0)
@@ -38,7 +36,7 @@ class URLService:
             output = datetime.now() + timedelta(hours=resource.expires_in)
             resource.expires_at = output
 
-        urls_db[resource_id] = resource
+        urls_db[resource.vanity] = resource
 
         return resource
 

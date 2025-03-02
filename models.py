@@ -52,7 +52,7 @@ class ShortUrl(BaseModel):
             description="Optional custom name for the resource URL.",
             examples=["my-custom-link"],
         ),
-    ] = "".join(choices(string.ascii_uppercase + string.digits, k=8))
+    ] = ""
     expires_in: Annotated[
         int | None,
         Field(
