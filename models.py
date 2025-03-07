@@ -54,7 +54,7 @@ class ShortUrl(BaseModel):
         ),
     ] = ""
     expires_in: Annotated[
-        int | None,
+        float | None,
         Field(
             None,
             description="Expiration time in hours",
