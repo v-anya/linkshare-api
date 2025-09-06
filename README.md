@@ -1,3 +1,3 @@
-# FastAPI Project Starter
+# FastAPI Project
 
-This repository has the essential configuration necessary to begin a FastAPI dev container.
+API for a link sharing service.
